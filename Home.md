@@ -11,9 +11,9 @@
 Para poder utilizar do Fluig Monitor Pool DB comece importando o template <a href="https://github.com/rafaelbgil/zfluigmonitorpooldb/blob/master/zfluigmonitorpooldb-template.xml">zfluigmonitorpooldb-template.xml</a> para o servidor zabbix.
 <hr>
 <h2>Configuração no Cliente Zabbix (servidor a ser monitorado)</h2>
-Para que os dados sejam obtidos e extraídos corretamente é necessário que o script <a href="https://github.com/rafaelbgil/zfluigmonitorjms/blob/master/zfluigmonitorjms.sh">zfluigmonitorjms.sh</a> esteja no diretório /bin, ou outro diretório ao qual o usuário zabbix(ou outro usuário que executa o agente do zabbix) tenha as permissões de leitura e execução, o seguinte exemplo poderia ser seguido para evitar problemas.
+Para que os dados sejam obtidos e extraídos corretamente é necessário que o script <a href="https://github.com/rafaelbgil/zfluigmonitorpooldb/blob/master/zfluigmonitorpooldb.sh">zfluigmonitorjms.sh</a> esteja no diretório /bin, ou outro diretório ao qual o usuário zabbix(ou outro usuário que executa o agente do zabbix) tenha as permissões de leitura e execução, o seguinte exemplo poderia ser seguido para evitar problemas.
 <ol>
-<li>Crie um diretório para abrigar o script <a href="https://github.com/rafaelbgil/zfluigmonitorjms/blob/master/zfluigmonitorjms.sh">zfluigmonitorjms.sh</a> <br\> <code># mkdir -p /usr/local/zabbix/bin/</code></li>
+<li>Crie um diretório para abrigar o script <a href="https://github.com/rafaelbgil/zfluigmonitorpooldb/blob/master/zfluigmonitorpooldb.sh">zfluigmonitorjms.sh</a> <br\> <code># mkdir -p /usr/local/zabbix/bin/</code></li>
 <li>Copie o script para o diretório <br\> <code># cp zfluigmonitorjms.sh /usr/local/zabbix/bin/</code></li>
 <li>Edite o script zfluigmonitorjms.sh alterando as variáveis abaixo:
 <table>
@@ -36,14 +36,14 @@ Para que os dados sejam obtidos e extraídos corretamente é necessário que o s
 </table>
 </li>
 <li>Atribua as permissões corretas para o script e o diretório: <br/><code># chmod -R 750 /usr/local/zabbix/bin </code></li>
-<li>Edite o arquivo de configuração do agent do zabbix (zabbix_agentd.conf) adicionando a linha:<br/><code>UserParameter=zfluigmonitorjms[*],/usr/local/zabbix/bin/zfluigmonitorjms.sh \$1</code></li>
+<li>Edite o arquivo de configuração do agent do zabbix (zabbix_agentd.conf) adicionando a linha:<br/><code>UserParameter=zfluigmonitorpooldb[*],/usr/local/zabbix/bin/zfluigmonitorpooldb.sh \$1</code></li>
 <li>Edite o arquivo /etc/sudoers para que o usuário que executa o zabbix-agent (padrão usuário zabbix) execute o jboss-cli.sh com o usuário que roda o jboss do Fluig.</li>
 <code># visudo</code> Este comando abrirá corretamente o /etc/sudoers para edição.
 Adicione a linha abaixo ao final do arquivo.<br />
-<code>zabbix ALL = (root) NOPASSWD: /usr/local/zabbix/bin/zfluigmonitorjms.sh</code> 
+<code>zabbix ALL = (root) NOPASSWD: /usr/local/zabbix/bin/zfluigmonitorpooldb.sh</code> 
 <b>Atenção</b> alterar o usuário caso o jboss rode com um usuário diferente do root.</li>
 <li>Reinicie o agent do Zabbix no Servidor Cliente</li>
-<li>Inclua o template <b>zfluigmonitorjms</b> no servidor monitorado via interface de administração Zabbix</li>
+<li>Inclua o template <b>zfluigmonitorpooldb</b> no servidor monitorado via interface de administração Zabbix</li>
 </ol>
 
 <b>Abaixo segue a tela do gráfico.</b>
