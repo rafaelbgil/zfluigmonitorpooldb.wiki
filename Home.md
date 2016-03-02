@@ -8,7 +8,7 @@
 </ul>
 <hr>
 <h2>Configuração no Servidor Zabbix (importação de Template)</h2>
-Para poder utilizar do Fluig Monitor Pool DB comece importando o template <a href="https://github.com/rafaelbgil/zfluigmonitorjms/blob/master/zfluigmonitorjms.xml">zfluigmonitor-template.xml</a> para o servidor zabbix.
+Para poder utilizar do Fluig Monitor Pool DB comece importando o template <a href="https://github.com/rafaelbgil/zfluigmonitorpooldb/blob/master/zfluigmonitorpooldb-template.xml">zfluigmonitorpooldb-template.xml</a> para o servidor zabbix.
 <hr>
 <h2>Configuração no Cliente Zabbix (servidor a ser monitorado)</h2>
 Para que os dados sejam obtidos e extraídos corretamente é necessário que o script <a href="https://github.com/rafaelbgil/zfluigmonitorjms/blob/master/zfluigmonitorjms.sh">zfluigmonitorjms.sh</a> esteja no diretório /bin, ou outro diretório ao qual o usuário zabbix(ou outro usuário que executa o agente do zabbix) tenha as permissões de leitura e execução, o seguinte exemplo poderia ser seguido para evitar problemas.
