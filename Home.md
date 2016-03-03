@@ -1,4 +1,4 @@
-<h1>Procedimento de Instalação do Template Fluig para Monitoramento do Pool de Banco de Dados (zfluigmonitorjms) para zabbix.<h1>
+<h1>Procedimento de Instalação do Template Fluig para Monitoramento do Pool de Banco de Dados (zfluigmonitorpooldb) para zabbix.<h1>
 
 <h2>Requisitos</h2>
 <ul>
@@ -11,11 +11,11 @@
 Para poder utilizar do Fluig Monitor Pool DB comece importando o template <a href="https://github.com/rafaelbgil/zfluigmonitorpooldb/blob/master/zfluigmonitorpooldb-template.xml">zfluigmonitorpooldb-template.xml</a> para o servidor zabbix.
 <hr>
 <h2>Configuração no Cliente Zabbix (servidor a ser monitorado)</h2>
-Para que os dados sejam obtidos e extraídos corretamente é necessário que o script <a href="https://github.com/rafaelbgil/zfluigmonitorpooldb/blob/master/zfluigmonitorpooldb.sh">zfluigmonitorjms.sh</a> esteja no diretório /bin, ou outro diretório ao qual o usuário zabbix(ou outro usuário que executa o agente do zabbix) tenha as permissões de leitura e execução, o seguinte exemplo poderia ser seguido para evitar problemas.
+Para que os dados sejam obtidos e extraídos corretamente é necessário que o script <a href="https://github.com/rafaelbgil/zfluigmonitorpooldb/blob/master/zfluigmonitorpooldb.sh">zfluigmonitorpooldb.sh</a> esteja no diretório /bin, ou outro diretório ao qual o usuário zabbix(ou outro usuário que executa o agente do zabbix) tenha as permissões de leitura e execução, o seguinte exemplo poderia ser seguido para evitar problemas.
 <ol>
-<li>Crie um diretório para abrigar o script <a href="https://github.com/rafaelbgil/zfluigmonitorpooldb/blob/master/zfluigmonitorpooldb.sh">zfluigmonitorjms.sh</a> <br\> <code># mkdir -p /usr/local/zabbix/bin/</code></li>
-<li>Copie o script para o diretório <br\> <code># cp zfluigmonitorjms.sh /usr/local/zabbix/bin/</code></li>
-<li>Edite o script zfluigmonitorjms.sh alterando as variáveis abaixo:
+<li>Crie um diretório para abrigar o script <a href="https://github.com/rafaelbgil/zfluigmonitorpooldb/blob/master/zfluigmonitorpooldb.sh">zfluigmonitorpooldb.sh</a> <br\> <code># mkdir -p /usr/local/zabbix/bin/</code></li>
+<li>Copie o script para o diretório <br\> <code># cp zfluigmonitorpooldb.sh /usr/local/zabbix/bin/</code></li>
+<li>Edite o script zfluigmonitorpooldb.sh alterando as variáveis abaixo:
 <table>
 <tr>
 <td>IP_JBOSS</td>
@@ -46,6 +46,4 @@ Adicione a linha abaixo ao final do arquivo.<br />
 <li>Inclua o template <b>zfluigmonitorpooldb</b> no servidor monitorado via interface de administração Zabbix</li>
 </ol>
 
-<b>Abaixo segue a tela do gráfico.</b>
-<a href="http://segurancadeti.com.br/wp-content/uploads/2016/03/filas-jms.png">
-![Filas JMS Fluig Totvs](http://segurancadeti.com.br/wp-content/uploads/2016/03/filas-jms.png)</a>
+
