@@ -45,5 +45,5 @@ Adicione a linha abaixo ao final do arquivo.<br />
 <li>Reinicie o agent do Zabbix no Servidor Cliente</li>
 <li>Inclua o template <b>zfluigmonitorpooldb</b> no servidor monitorado via interface de administração Zabbix</li>
 </ol>
-
+![Gráfico Zfluigmonitorpooldb](http://segurancadeti.com.br/wp-content/uploads/2016/03/zfluigmonitorpooldb.png)
 
